@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Mail } from "lucide-react";
 import { identity, navLinks } from "@/lib/data";
 import { GithubIcon } from "./icons";
@@ -10,8 +11,14 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div className="text-center sm:text-left">
           <div className="flex items-center justify-center gap-2.5 sm:justify-start">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-accent-foreground">
-              <span className="font-mono text-sm leading-none">s</span>
+            <span className="grid h-7 w-7 place-items-center overflow-hidden rounded-lg ring-1 ring-border-strong">
+              <Image
+                src="/logo.png"
+                alt="skimm logo"
+                width={56}
+                height={56}
+                className="h-full w-full object-cover"
+              />
             </span>
             <span className="text-sm font-semibold">
               {identity.handle}

@@ -23,9 +23,9 @@ export function Contact() {
     <section id="contact" className="relative px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card/70 px-6 py-14 text-center sm:px-12 sm:py-20">
+          <div className="card-shadow relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 text-center sm:px-12 sm:py-20">
             {/* accent glow */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(37,99,235,0.22),transparent_70%)]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(99,102,241,0.2),transparent_70%)]" />
 
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-accent-bright">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />

@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-/* ── Design tokens — dark premium · electric-blue accent ─────────────────── */
+/* ── Design tokens — bright · lively · indigo→violet→pink ─────────────────── */
 @theme {
-  --color-background: #09090b;
-  --color-surface: #0e0e12;
-  --color-card: #121217;
-  --color-foreground: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-faint: #71717a;
-  --color-border: #1e1e24;
-  --color-border-strong: #2a2a31;
+  --color-background: #f7f8ff;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-foreground: #1e1b3c;
+  --color-muted: #54577a;
+  --color-faint: #6b6e90;
+  --color-border: #e8e8f7;
+  --color-border-strong: #d6d6ec;
 
-  --color-accent: #2563eb;
-  --color-accent-bright: #60a5fa;
+  --color-accent: #4f46e5;
+  --color-accent-bright: #4f46e5;
   --color-accent-foreground: #ffffff;
+
+  /* lively secondary accents */
+  --color-violet: #9333ea;
+  --color-pink: #db2777;
+  --color-amber: #f59e0b;
+  --color-teal: #0d9488;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 
   --animate-marquee: marquee 38s linear infinite;
-  --animate-float: floaty 9s ease-in-out infinite;
+  --animate-float: floaty 10s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -62,8 +69,15 @@
     text-rendering: optimizeLegibility;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 90%, transparent);
     color: #fff;
   }
 
@@ -75,16 +89,16 @@
     background: var(--color-background);
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a2a31;
+    background: #c8c8e6;
     border-radius: 9999px;
     border: 2px solid var(--color-background);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a44;
+    background: #aeaedb;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-bright);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -92,30 +106,36 @@
 
 /* ── Reusable utilities ──────────────────────────────────────────────────── */
 @utility text-gradient {
-  background-image: linear-gradient(180deg, #ffffff 0%, #b8b8c2 100%);
+  background-image: linear-gradient(180deg, #1e1b3c 0%, #3b2e8f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-accent-gradient {
-  background-image: linear-gradient(120deg, var(--color-accent-bright) 0%, var(--color-accent) 100%);
+  background-image: linear-gradient(120deg, #4f46e5 0%, #9333ea 52%, #db2777 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+@utility card-shadow {
+  box-shadow:
+    0 1px 2px rgba(30, 27, 60, 0.05),
+    0 12px 30px -16px rgba(79, 70, 229, 0.25);
+}
+
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-foreground) 4%, transparent);
+  background-color: color-mix(in oklab, #ffffff 70%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in oklab, var(--color-foreground) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 8%, transparent);
 }
 
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(79, 70, 229, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.055) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

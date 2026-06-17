@@ -9,6 +9,14 @@ import { SectionHeading } from "./SectionHeading";
 const categories = ["All", "Website", "Web App", "Landing Page", "Client Work"] as const;
 type Category = (typeof categories)[number];
 
+// Each category gets its own colour so the grid reads lively at a glance.
+const categoryColor: Record<Project["category"], string> = {
+  Website: "text-indigo-600",
+  "Web App": "text-teal-600",
+  "Landing Page": "text-pink-600",
+  "Client Work": "text-amber-600",
+};
+
 export function Projects() {
   const [active, setActive] = useState<Category>("All");
   const reduce = useReducedMotion();
@@ -77,17 +85,19 @@ function ProjectCard({ project }: { project: Project }) {
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card/60 p-6 transition-all duration-300 hover:-translate-y-1 ${
+      className={`group card-shadow relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 ${
         project.featured
           ? "border-accent/40 hover:border-accent"
           : "border-border hover:border-border-strong"
       }`}
     >
       {/* hover glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_-20%,rgba(37,99,235,0.16),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_-20%,rgba(99,102,241,0.12),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-medium uppercase tracking-wider text-accent-bright">
+        <span
+          className={`text-xs font-medium uppercase tracking-wider ${categoryColor[project.category]}`}
+        >
           {project.category}
         </span>
         <div className="flex items-center gap-2">

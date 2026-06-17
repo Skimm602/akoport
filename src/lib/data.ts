@@ -10,7 +10,7 @@ export const identity = {
   fullName: "John", // ← put your full legal name here if you want it on the page
   role: "Full-Stack Web Developer",
   location: "Ormoc City, Leyte · Philippines",
-  email: "bemoremrn12@gmail.com",
+  email: "trillanacymon@gmail.com",
   github: "https://github.com/Skimm602",
   available: true,
   availableText: "Available for freelance & full-time",

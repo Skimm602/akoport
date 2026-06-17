@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { identity, navLinks } from "@/lib/data";
@@ -39,8 +40,15 @@ export function Navbar() {
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight"
           aria-label={`${identity.name} — home`}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-accent-foreground shadow-[0_0_24px_-6px] shadow-accent/70">
-            <span className="font-mono text-[15px] leading-none">s</span>
+          <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-lg ring-1 ring-border-strong">
+            <Image
+              src="/logo.png"
+              alt="skimm logo"
+              width={64}
+              height={64}
+              className="h-full w-full object-cover"
+              priority
+            />
           </span>
           <span>
             {identity.handle}
@@ -72,7 +80,7 @@ export function Navbar() {
           </a>
           <a
             href="#contact"
-            className="hidden rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:inline-flex"
+            className="hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground shadow-[0_8px_24px_-10px] shadow-accent/70 transition-opacity hover:opacity-90 sm:inline-flex"
           >
             Let&apos;s talk
           </a>
